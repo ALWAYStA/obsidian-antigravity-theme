@@ -1,0 +1,674 @@
+/* ============================================================================
+ * Antigravity Theme for Obsidian (v1.0.0)
+ * Inspired by Antigravity UI + macOS Minimalism + Clean Wiki Typography
+ * Features:
+ *   - Deep charcoal-black dark canvas (#111317) & crisp daylight light mode
+ *   - Antigravity blue accent (#3b82f6 / #4c9aff) & high-contrast typography
+ *   - GitHub-Alert style Callouts (transparent bg + 3px colored left bar)
+ *   - Pill-style inline code, clean Wiki links, minimal borderless tables
+ *   - First-class native Vim support (fixed command panel font + blue block cursor)
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 1. Global Typography, Rhythm & Structural Tokens
+ * ---------------------------------------------------------------------------- */
+body {
+  /* Fonts: Inter / Segoe UI Variable for crisp English + clean CJK fallback */
+  --font-text-theme: "Inter", "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-interface-theme: "Inter", "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-monospace-theme: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Reading rhythm (matches Antigravity compact editorial density) */
+  --font-text-size: 13.8px;
+  --file-line-width: 720px;
+  --line-height-normal: 1.54;
+  --line-height-tight: 1.35;
+  --p-spacing: 0.7rem;
+  --list-spacing: 0.14em;
+  --list-indent: 1.45em;
+
+  /* Headings */
+  --h1-size: 1.48em;
+  --h2-size: 1.24em;
+  --h3-size: 1.08em;
+  --h4-size: 1.02em;
+  --h5-size: 0.96em;
+  --h6-size: 0.92em;
+  --h1-weight: 650;
+  --h2-weight: 620;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h1-line-height: 1.28;
+  --h2-line-height: 1.32;
+  --h3-line-height: 1.38;
+  --bold-weight: 650;
+
+  /* UI geometry (refined macOS/Antigravity radii) */
+  --radius-s: 5px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --input-radius: 6px;
+  --tab-radius: 6px;
+  --tab-radius-active: 6px;
+  --code-size: 0.85em;
+  --code-radius: 4px;
+  --blockquote-border-thickness: 3px;
+  --callout-border-width: 0px;
+  --callout-radius: 0px;
+
+  /* Clean lists without vertical indent clutter */
+  --indentation-guide-color: transparent;
+  --indentation-guide-color-active: transparent;
+
+  /* Compact, quiet chrome */
+  --ribbon-width: 40px;
+  --header-height: 38px;
+  --tab-font-size: 12.5px;
+  --nav-item-size: 13px;
+  --nav-item-padding: 4px 8px;
+  --status-bar-font-size: 11.5px;
+  --metadata-label-font-size: 12.5px;
+  --metadata-input-font-size: 12.5px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Dark Mode Palette (1:1 Antigravity Dark)
+ * ---------------------------------------------------------------------------- */
+.theme-dark {
+  color-scheme: dark;
+
+  /* Accent: Antigravity Electric Blue */
+  --accent-h: 217;
+  --accent-s: 91%;
+  --accent-l: 60%;
+  --interactive-accent: #3b82f6;
+  --interactive-accent-hover: #60a5fa;
+  --text-accent: #60a5fa;
+  --text-accent-hover: #93c5fd;
+
+  /* Layered charcoal surfaces */
+  --background-primary: #111317;
+  --background-primary-alt: #161920;
+  --background-secondary: #13151a;
+  --background-secondary-alt: #13151a;
+  --background-modifier-hover: rgba(255, 255, 255, 0.055);
+  --background-modifier-active-hover: rgba(59, 130, 246, 0.14);
+  --background-modifier-border: #232732;
+  --background-modifier-border-hover: #323847;
+  --background-modifier-border-focus: #3b82f6;
+  --background-modifier-form-field: #161920;
+  --background-modifier-cover: rgba(8, 10, 14, 0.72);
+
+  /* High-contrast crisp typography */
+  --text-normal: #e4e7ec;
+  --text-muted: #949ba8;
+  --text-faint: #5b6373;
+  --text-on-accent: #ffffff;
+  --text-selection: rgba(59, 130, 246, 0.28);
+  --bold-color: #ffffff;
+  --italic-color: #e4e7ec;
+  --h1-color: #ffffff;
+  --h2-color: #f4f6f9;
+  --h3-color: #eef1f6;
+  --h4-color: #e4e7ec;
+
+  /* Wiki-inspired links */
+  --link-color: #60a5fa;
+  --link-color-hover: #93c5fd;
+  --link-external-color: #60a5fa;
+  --link-external-color-hover: #93c5fd;
+  --link-unresolved-color: #7d899d;
+  --link-unresolved-opacity: 0.85;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+
+  /* Code & Tags */
+  --code-background: #1f232c;
+  --code-normal: #a9bbd4;
+  --tag-background: rgba(59, 130, 246, 0.12);
+  --tag-background-hover: rgba(59, 130, 246, 0.22);
+  --tag-color: #93c5fd;
+  --tag-border-width: 1px;
+  --tag-border-color: rgba(59, 130, 246, 0.22);
+
+  /* Chrome & Tabs (seamless unified dark surface matching Antigravity) */
+  --titlebar-background: #13151a;
+  --titlebar-background-focused: #13151a;
+  --ribbon-background: #13151a;
+  --ribbon-background-collapsed: #13151a;
+  --tab-container-background: #13151a;
+  --tab-background-active: rgba(255, 255, 255, 0.08);
+  --tab-text-color: #7c8494;
+  --tab-text-color-active: #eef1f6;
+  --tab-text-color-focused-active: #ffffff;
+  --tab-divider-color: transparent;
+  --tab-outline-color: #1f232c;
+
+  /* Navigation */
+  --nav-item-color: #98a0ae;
+  --nav-item-color-hover: #e4e7ec;
+  --nav-item-color-active: #ffffff;
+  --nav-item-background-hover: rgba(255, 255, 255, 0.05);
+  --nav-item-background-active: rgba(255, 255, 255, 0.09);
+
+  /* Properties / Metadata */
+  --metadata-background: #151820;
+  --metadata-border-color: #222630;
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 8px;
+  --metadata-padding: 10px 14px;
+  --metadata-label-text-color: #8c95a6;
+
+  /* Status bar & Scrollbar */
+  --status-bar-background: #14171d;
+  --status-bar-border-color: #232732;
+  --status-bar-text-color: #8c95a6;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(255, 255, 255, 0.1);
+  --scrollbar-active-thumb-bg: rgba(255, 255, 255, 0.22);
+
+  /* Semantic colors */
+  --color-blue: #3b82f6;
+  --color-green: #10b981;
+  --color-yellow: #f59e0b;
+  --color-red: #ef4444;
+  --color-purple: #8b5cf6;
+  --color-cyan: #38bdf8;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Light Mode Palette (Clean Daylight Google / macOS Companion)
+ * ---------------------------------------------------------------------------- */
+.theme-light {
+  color-scheme: light;
+
+  --accent-h: 221;
+  --accent-s: 83%;
+  --accent-l: 53%;
+  --interactive-accent: #2563eb;
+  --interactive-accent-hover: #1d4ed8;
+  --text-accent: #2563eb;
+  --text-accent-hover: #1d4ed8;
+
+  --background-primary: #ffffff;
+  --background-primary-alt: #f8f9fb;
+  --background-secondary: #f5f6f8;
+  --background-secondary-alt: #eef0f4;
+  --background-modifier-hover: rgba(15, 23, 42, 0.05);
+  --background-modifier-active-hover: rgba(37, 99, 235, 0.1);
+  --background-modifier-border: #e5e7eb;
+  --background-modifier-border-hover: #d1d5db;
+  --background-modifier-border-focus: #2563eb;
+  --background-modifier-form-field: #ffffff;
+
+  --text-normal: #1f2430;
+  --text-muted: #646d7e;
+  --text-faint: #9aa3b2;
+  --text-on-accent: #ffffff;
+  --text-selection: rgba(37, 99, 235, 0.16);
+  --bold-color: #0f172a;
+  --h1-color: #0f172a;
+  --h2-color: #111827;
+  --h3-color: #1f2430;
+
+  --link-color: #2563eb;
+  --link-color-hover: #1d4ed8;
+  --link-unresolved-color: #7c8596;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+
+  --code-background: #f1f3f7;
+  --code-normal: #2d4368;
+  --tag-background: rgba(37, 99, 235, 0.08);
+  --tag-color: #2563eb;
+
+  --titlebar-background: #f2f4f7;
+  --titlebar-background-focused: #f2f4f7;
+  --ribbon-background: #f2f4f7;
+  --tab-container-background: #f2f4f7;
+  --tab-background-active: #ffffff;
+  --tab-text-color: #646d7e;
+  --tab-text-color-active: #0f172a;
+
+  --nav-item-color: #4b5563;
+  --nav-item-color-hover: #111827;
+  --nav-item-color-active: #1d4ed8;
+  --nav-item-background-active: rgba(37, 99, 235, 0.1);
+
+  --metadata-background: #f8f9fb;
+  --metadata-border-color: #e5e7eb;
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 8px;
+  --metadata-padding: 10px 14px;
+
+  --status-bar-background: #f5f6f8;
+  --status-bar-border-color: #e5e7eb;
+  --status-bar-text-color: #646d7e;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(15, 23, 42, 0.12);
+  --scrollbar-active-thumb-bg: rgba(15, 23, 42, 0.25);
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Editor Typography & Wiki-Style Headings
+ * ---------------------------------------------------------------------------- */
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.inline-title {
+  font-size: 1.65em;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  color: var(--h1-color);
+  margin-bottom: 0.6em;
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  letter-spacing: -0.02em;
+  padding-bottom: 0.22em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  letter-spacing: -0.016em;
+  margin-top: 1.35em;
+  padding-bottom: 0.18em;
+  border-bottom: 1px solid color-mix(in srgb, var(--background-modifier-border) 65%, transparent);
+}
+
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  letter-spacing: -0.012em;
+  margin-top: 1.15em;
+}
+
+/* Compact, crisp list rhythm in Live Preview & Reading View */
+.markdown-source-view.mod-cm6 .HyperMD-list-line {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Inline Code Pills & Code Blocks
+ * ---------------------------------------------------------------------------- */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--code-background);
+  color: var(--code-normal);
+  border: 1px solid color-mix(in srgb, var(--text-normal) 8%, transparent);
+  padding: 0.06em 0.38em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background-color: var(--background-primary-alt);
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  line-height: 1.54;
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. Antigravity / GitHub-Alert Style Callouts (Transparent + 3px Left Bar)
+ * ---------------------------------------------------------------------------- */
+.cm-embed-block.cm-callout {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+}
+
+.callout {
+  background-color: transparent;
+  border: none;
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 0 2px 14px;
+  margin: 10px 0;
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="info"] {
+  border-left-color: #3b82f6;
+}
+.callout[data-callout="tip"],
+.callout[data-callout="success"] {
+  border-left-color: #10b981;
+}
+.callout[data-callout="warning"],
+.callout[data-callout="question"] {
+  border-left-color: #f59e0b;
+}
+.callout[data-callout="danger"],
+.callout[data-callout="failure"],
+.callout[data-callout="bug"] {
+  border-left-color: #ef4444;
+}
+.callout[data-callout="quote"] {
+  border-left-color: var(--text-faint);
+}
+
+.callout .callout-title {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 3px;
+  gap: 6px;
+  align-items: center;
+}
+
+.callout .callout-title-inner,
+.callout .callout-icon,
+.callout .callout-icon .svg-icon,
+.callout .callout-fold,
+.callout .callout-fold .svg-icon {
+  color: #3b82f6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.theme-light .callout .callout-title-inner,
+.theme-light .callout .callout-icon,
+.theme-light .callout .callout-icon .svg-icon,
+.theme-light .callout .callout-fold,
+.theme-light .callout .callout-fold .svg-icon {
+  color: #2563eb;
+}
+
+.callout[data-callout="tip"] .callout-title-inner,
+.callout[data-callout="tip"] .callout-icon,
+.callout[data-callout="tip"] .callout-icon .svg-icon,
+.callout[data-callout="tip"] .callout-fold,
+.callout[data-callout="tip"] .callout-fold .svg-icon,
+.callout[data-callout="success"] .callout-title-inner,
+.callout[data-callout="success"] .callout-icon,
+.callout[data-callout="success"] .callout-icon .svg-icon,
+.callout[data-callout="success"] .callout-fold,
+.callout[data-callout="success"] .callout-fold .svg-icon {
+  color: #10b981;
+}
+
+.callout[data-callout="warning"] .callout-title-inner,
+.callout[data-callout="warning"] .callout-icon,
+.callout[data-callout="warning"] .callout-icon .svg-icon,
+.callout[data-callout="warning"] .callout-fold,
+.callout[data-callout="warning"] .callout-fold .svg-icon,
+.callout[data-callout="question"] .callout-title-inner,
+.callout[data-callout="question"] .callout-icon,
+.callout[data-callout="question"] .callout-icon .svg-icon,
+.callout[data-callout="question"] .callout-fold,
+.callout[data-callout="question"] .callout-fold .svg-icon {
+  color: #f59e0b;
+}
+
+.callout[data-callout="danger"] .callout-title-inner,
+.callout[data-callout="danger"] .callout-icon,
+.callout[data-callout="danger"] .callout-icon .svg-icon,
+.callout[data-callout="danger"] .callout-fold,
+.callout[data-callout="danger"] .callout-fold .svg-icon {
+  color: #ef4444;
+}
+
+.callout .callout-content {
+  padding: 2px 0 0 0;
+  background: transparent;
+  border: none;
+}
+
+.callout ul,
+.callout ol {
+  margin: 3px 0;
+  padding-inline-start: 1.4em;
+}
+
+.callout li {
+  margin: 2px 0;
+  line-height: 1.52;
+}
+
+/* Blockquotes */
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--background-modifier-border-hover);
+  padding: 2px 0 2px 14px;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+ * 7. Minimal Wiki Tables & Horizontal Rules
+ * ---------------------------------------------------------------------------- */
+.markdown-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.85em 0;
+  font-size: 0.94em;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.markdown-rendered th {
+  font-weight: 620;
+  color: var(--h3-color);
+  border-bottom-width: 1.5px;
+}
+
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .hr hr {
+  margin: 1.25em 0;
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ----------------------------------------------------------------------------
+ * 8. Properties (Frontmatter) Card — Sleek Wiki Infobox Feel
+ * ---------------------------------------------------------------------------- */
+.metadata-container {
+  margin-bottom: 1.1em;
+}
+
+.metadata-properties-heading {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+
+/* ----------------------------------------------------------------------------
+ * 9. Workspace Chrome: Seamless Top Bar, Floating Pill Tabs & Quiet Sidebar
+ * ---------------------------------------------------------------------------- */
+
+/* 顶条统一无缝，去掉 Obsidian 原生“浏览器标签圆弧耳朵” */
+.workspace-tab-header-container {
+  background-color: var(--tab-container-background);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.workspace-tab-header-container-inner {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  gap: 3px;
+}
+
+.workspace-tab-header {
+  border-radius: 6px;
+  padding: 0 2px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after,
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after {
+  display: none !important;
+  box-shadow: none !important;
+}
+
+.workspace-tab-header-inner::after {
+  display: none !important;
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--tab-background-active);
+  box-shadow: none;
+  border-radius: 6px;
+}
+
+.workspace-tab-header:not(.is-active):hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* 面包屑栏（← → 文档名）融入主画布，去掉多余双线割裂感 */
+.view-header {
+  background-color: var(--background-primary);
+  border-bottom: 1px solid color-mix(in srgb, var(--background-modifier-border) 50%, transparent);
+  height: 34px;
+}
+
+.view-header-title-container {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* 最左侧图标条（Ribbon）融入侧栏，图标低存在感、悬停出柔和圆角底 */
+.workspace-ribbon.mod-left {
+  background-color: var(--ribbon-background);
+  border-right: 1px solid color-mix(in srgb, var(--background-modifier-border) 60%, transparent);
+  padding-top: 6px;
+}
+
+.side-dock-ribbon-action {
+  color: var(--text-faint);
+  border-radius: 6px;
+  padding: 6px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.side-dock-ribbon-action:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+}
+
+/* 左侧/右侧边栏：统一极简深炭底 + 圆角悬浮文件项 */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--background-secondary);
+}
+
+.workspace-split.mod-left-split .workspace-tabs,
+.workspace-split.mod-right-split .workspace-tabs {
+  background-color: var(--background-secondary);
+}
+
+.nav-files-container {
+  padding: 6px 8px;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  border-radius: 6px;
+  margin-bottom: 1px;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.nav-folder-title {
+  font-weight: 550;
+  color: var(--text-normal);
+}
+
+.nav-file-title.is-active {
+  font-weight: 550;
+}
+
+/* 侧栏顶部切换栏按钮更安静 */
+.workspace-split.mod-left-split .workspace-tab-header.is-active,
+.workspace-split.mod-right-split .workspace-tab-header.is-active {
+  background-color: var(--background-modifier-hover);
+}
+
+/* 弹窗 & 命令面板 */
+.modal,
+.prompt {
+  background-color: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.theme-light .modal,
+.theme-light .prompt {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--nav-item-background-active);
+  color: var(--nav-item-color-active);
+  border-radius: 6px;
+}
+
+.status-bar {
+  border-top: 1px solid var(--status-bar-border-color);
+  border-left: 1px solid var(--status-bar-border-color);
+  border-top-left-radius: 8px;
+  padding: 3px 10px;
+  gap: 8px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 10. Native Vim First-Class Support (Cursor, Active Line & Command Panel)
+ * ---------------------------------------------------------------------------- */
+/* Subtle active line highlight for fast visual tracking */
+.theme-dark .markdown-source-view.mod-cm6 .cm-active {
+  background-color: rgba(255, 255, 255, 0.025);
+  border-radius: 4px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-active {
+  background-color: rgba(15, 23, 42, 0.028);
+  border-radius: 4px;
+}
+
+/* High-contrast Antigravity-blue Vim Normal block cursor */
+.cm-fat-cursor .cm-cursor,
+.cm-animate-fat-cursor {
+  background-color: rgba(76, 154, 255, 0.72) !important;
+  border-radius: 2px;
+}
+
+/* Built-in fix for codemirror-vim command panel (:marks / :s) — no SimSun red! */
+.cm-panels .cm-vim-panel,
+.cm-panels .cm-vim-panel * {
+  font-family: var(--font-monospace-theme), Consolas, monospace !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+
+.cm-panels .cm-vim-panel {
+  padding: 6px 12px !important;
+  background-color: var(--background-primary-alt) !important;
+  border-top: 1px solid var(--background-modifier-border) !important;
+  color: var(--text-normal) !important;
+}
+
+.cm-panels .cm-vim-panel [style*="red"],
+.cm-panels .cm-vim-panel pre {
+  color: var(--text-normal) !important;
+}
